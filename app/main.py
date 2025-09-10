@@ -1,5 +1,5 @@
 # app/main.py
-#python -m uvicorn app.main:app --port 8001 --reload
+# python -m uvicorn app.main:app --port 8001 --reload
 # GET http://localhost:8000
 
 from fastapi import FastAPI

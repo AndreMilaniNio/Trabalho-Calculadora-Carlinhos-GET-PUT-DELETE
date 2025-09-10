@@ -14,6 +14,25 @@ router = APIRouter(prefix="/usuarios", tags=["Usuários"])
 def test():
     return {"mensagem": "OK, tudo certo!"}
 
+
+@router.get("/usuarios")
+def usuarios():
+
+    return {"mensagem": "OK, tudo certo!"}
+
+
+@router.put("/usuarios/{user_id}")
+def usuarios():
+
+    return {"mensagem": "OK, tudo certo!"}
+
+
+@router.delete("/usuarios/{user_id}")
+def usuarios():
+
+    return {"mensagem": "OK, tudo certo!"}
+
+
 @router.post("/registro")
 def registrar(usuariox: UsuarioCadastro):
 #def registrar(usuariox: UsuarioCadastro, usuario=Depends(get_usuario_atual)):
@@ -35,7 +54,7 @@ def registrar(usuariox: UsuarioCadastro):
         "bairro": dadosCep["bairro"],
         "localidade": dadosCep["localidade"],
         "uf": dadosCep["uf"],
-        })
+    })
 
     return {"mensagem": "Usuário registrado com sucesso!"} 
 
