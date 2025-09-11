@@ -26,11 +26,15 @@ def usuarioslist():
 #     return dados
 
 @router.delete("/{username}")
-def usuariodelete(username: str = Path(..., description="Username do usuário a ser deletado")):
-    deleted_count = deletarUsuario(username)
-    if deleted_count == 0:
-        raise HTTPException(status_code=404, detail="Usuário não encontrado")
-    return {"mensagem": f"Usuário '{username}' deletado com sucesso!"}
+def usuariodelete(username: str = Path(..., description="Username do usuário a ser deletado."), usuario_atual=Depends(get_usuario_atual)):
+    if username == usuario_atual['username']:
+        raise HTTPException(status_code=403, detail='Não é possível se auto deletar.')
+    usuario = get_usuario(username)
+    if not usuario:
+        raise HTTPException(status_code=400, detail='Usuário não foi encontrado.')
+    
+    usuarios.delete_one({"username": username})
+    return {"message": "usuário deletado."}
 
 @router.post("/registro")
 def registrar(usuariox: UsuarioCadastro):

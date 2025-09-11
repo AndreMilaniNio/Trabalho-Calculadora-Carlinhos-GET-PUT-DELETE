@@ -67,8 +67,3 @@ def listarUsuarios():
 #     atualizacao = {"$set": novos_dados}
 #     usuario_atualizado = usuarios.find_one_and_update(filtro, atualizacao, return_document=ReturnDocument.AFTER)
 #     return usuario_atualizado
-
-def deletarUsuario(username: str):
-    filtro = {"username": username}
-    resultado = usuarios.delete_one(filtro)
-    return resultado.deleted_count 
