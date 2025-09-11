@@ -58,5 +58,17 @@ async def get_usuario_atual(token: str):
     return usuario
 
 # Listando usuários
-def listarusuarios():
+def listarUsuarios():
     return [usuario for usuario in usuarios.find({}, {"_id": 0, "password": 0})]
+
+# Atualizando usuários
+# def modificar_usuario(username: str, novos_dados: dict):
+#     filtro = {"username": username}
+#     atualizacao = {"$set": novos_dados}
+#     usuario_atualizado = usuarios.find_one_and_update(filtro, atualizacao, return_document=ReturnDocument.AFTER)
+#     return usuario_atualizado
+
+def deletarUsuario(username: str):
+    filtro = {"username": username}
+    resultado = usuarios.delete_one(filtro)
+    return resultado.deleted_count 

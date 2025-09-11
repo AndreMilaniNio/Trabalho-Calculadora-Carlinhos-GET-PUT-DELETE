@@ -1,11 +1,12 @@
 # app/routers/usuarios.py
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Path
 from ..models import UsuarioLogin, UsuarioCadastro
-from ..auth import get_usuario, gerar_hash, autenticar_usuario, criar_token, get_usuario_atual, listarusuarios
+from ..auth import get_usuario, gerar_hash, autenticar_usuario, criar_token, get_usuario_atual, listarUsuarios, deletarUsuario
 from ..database import usuarios
 from ..config import ACCESS_TOKEN_EXPIRE_MINUTES
 from datetime import timedelta
 from ..viacep import buscar_cep
+
 
 
 router = APIRouter(prefix="/usuarios", tags=["Usuários"])
@@ -16,13 +17,20 @@ def test():
 
 @router.get("/")
 def usuarioslist():
-    dados = listarusuarios()
+    dados = listarUsuarios()
     return dados
 
-@router.put("/")
-def usuarioslist():
-    dados = listarusuarios()
-    return dados
+# @router.put("/{user_id}")
+# def usuariosmodify():
+#     dados = modificarUsuarios()
+#     return dados
+
+@router.delete("/{username}")
+def usuariodelete(username: str = Path(..., description="Username do usuário a ser deletado")):
+    deleted_count = deletarUsuario(username)
+    if deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Usuário não encontrado")
+    return {"mensagem": f"Usuário '{username}' deletado com sucesso!"}
 
 @router.post("/registro")
 def registrar(usuariox: UsuarioCadastro):
