@@ -10,7 +10,7 @@ from fastapi import HTTPException
 pwd_context = CryptContext(schemes=['bcrypt'], deprecated="auto")
 
 def get_usuario(username: str):
-    return usuarios.find_one({"username":username})
+    return usuarios.find_one({"username": username})
 
 def gerar_hash(password: str):
     return pwd_context.hash(password)
@@ -56,3 +56,7 @@ async def get_usuario_atual(token: str):
         raise credenciais_exception
 
     return usuario
+
+# Listando usuários
+def listarusuarios():
+    return [usuario for usuario in usuarios.find({}, {"_id": 0, "password": 0})]

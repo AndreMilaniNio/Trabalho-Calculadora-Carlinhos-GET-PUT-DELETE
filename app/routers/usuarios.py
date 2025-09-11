@@ -1,7 +1,7 @@
 # app/routers/usuarios.py
 from fastapi import APIRouter, Depends, HTTPException
 from ..models import UsuarioLogin, UsuarioCadastro
-from ..auth import get_usuario, gerar_hash, autenticar_usuario, criar_token, get_usuario_atual
+from ..auth import get_usuario, gerar_hash, autenticar_usuario, criar_token, get_usuario_atual, listarusuarios
 from ..database import usuarios
 from ..config import ACCESS_TOKEN_EXPIRE_MINUTES
 from datetime import timedelta
@@ -14,24 +14,15 @@ router = APIRouter(prefix="/usuarios", tags=["Usuários"])
 def test():
     return {"mensagem": "OK, tudo certo!"}
 
+@router.get("/")
+def usuarioslist():
+    dados = listarusuarios()
+    return dados
 
-@router.get("/usuarios")
-def usuarios():
-
-    return {"mensagem": "OK, tudo certo!"}
-
-
-@router.put("/usuarios/{user_id}")
-def usuarios():
-
-    return {"mensagem": "OK, tudo certo!"}
-
-
-@router.delete("/usuarios/{user_id}")
-def usuarios():
-
-    return {"mensagem": "OK, tudo certo!"}
-
+@router.put("/")
+def usuarioslist():
+    dados = listarusuarios()
+    return dados
 
 @router.post("/registro")
 def registrar(usuariox: UsuarioCadastro):
